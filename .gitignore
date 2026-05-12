@@ -63,6 +63,16 @@ tmp/
 *.pt
 *.onnx
 
+# Large archive files
+*.zip
+*.tar.gz
+*.rar
+
+# Database files
+*.sqlite3
+*.db
+*.sqlite
+
 # Audio files
 *.wav
 *.mp3
