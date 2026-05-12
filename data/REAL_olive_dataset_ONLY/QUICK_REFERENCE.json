@@ -1,0 +1,13 @@
+{
+  "priority_order": [
+    "1. PlantVillage (GitHub) - 200-300 images",
+    "2. EPPO Database - 50-100 images expert",
+    "3. FAO Manual - 20-50 images documentation",
+    "4. CIHEAM Publications - 20-50 images",
+    "5. CIRAD Articles - 10-30 images français"
+  ],
+  "total_time_estimate": "2-4 hours",
+  "expected_total": "300-500 authentic photos",
+  "final_performance": "75-85% accuracy",
+  "next_step": "python scripts/train_final_real_model.py"
+}

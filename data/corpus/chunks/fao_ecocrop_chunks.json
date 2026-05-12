@@ -1,0 +1,19 @@
+[
+  {
+    "text": "L'olivier (Olea europaea) est un arbre fruitier cultivé principalement pour la production d'huile d'olive. Conditions climatiques optimales: température moyenne annuelle entre 15-20°C, précipitations annuelles de 400-600mm. Sol préféré: sols bien drainés, calcaires, avec pH entre 6 et 8. Variétés principales en Tunisie: Chemlali, Chetoui, Oueslati. Récolte: généralement d'octobre à janvier selon les régions. Rendement moyen: 15-20 kg par arbre pour les variétés traditionnelles.",
+    "source": "FAO_ECOCROP",
+    "chunk_id": "FAO_ECOCROP_0",
+    "word_count": 63,
+    "char_count": 482,
+    "metadata": {
+      "source": "FAO_ECOCROP",
+      "title": "FAO ECOCROP - Culture de l'olivier",
+      "url": "corpus_interne",
+      "language": "fr",
+      "type": "sample",
+      "created_at": "2026-05-12 19:08:21",
+      "chunk_index": 0,
+      "total_chunks": 1
+    }
+  }
+]

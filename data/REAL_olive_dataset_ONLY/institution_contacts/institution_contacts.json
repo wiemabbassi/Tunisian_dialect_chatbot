@@ -1,0 +1,91 @@
+{
+  "created_date": "2026-05-06T18:05:51.086069",
+  "purpose": "Olive disease real photos collection",
+  "institutions": {
+    "france": {
+      "INRAE": {
+        "name": "Institut National de Recherche pour l'Agriculture, l'Alimentation et l'Environnement",
+        "contacts": [
+          "contact@inrae.fr",
+          "olive.research@inrae.fr"
+        ],
+        "website": "https://www.inrae.fr/",
+        "description": "Leader recherche agronomique France"
+      },
+      "CNRS": {
+        "name": "Centre National de la Recherche Scientifique",
+        "contacts": [
+          "communication@cnrs.fr"
+        ],
+        "website": "https://www.cnrs.fr/",
+        "description": "Recherche scientifique fondamentale"
+      }
+    },
+    "international": {
+      "EPPO": {
+        "name": "European and Mediterranean Plant Protection Organization",
+        "contacts": [
+          "eppo@eppo.int"
+        ],
+        "website": "https://gd.eppo.int/",
+        "description": "Protection des plantes Europe/Méditerranée"
+      },
+      "FAO": {
+        "name": "Food and Agriculture Organization of the United Nations",
+        "contacts": [
+          "fao-hq@fao.org"
+        ],
+        "website": "https://www.fao.org/olive/",
+        "description": "Agriculture alimentation Nations Unies"
+      },
+      "CIHEAM": {
+        "name": "Centre International de Hautes Études Agronomiques Méditerranéennes",
+        "contacts": [
+          "ciheam@ciheam.org"
+        ],
+        "website": "https://www.ciheam.org/",
+        "description": "Formation recherche agronomie Méditerranée"
+      }
+    },
+    "tunisia": {
+      "INRAT": {
+        "name": "Institut National de la Recherche Agronomique de Tunisie",
+        "contacts": [
+          "inrat@iresa.agrinet.tn"
+        ],
+        "website": "http://www.inrat.agrinet.tn/",
+        "description": "Recherche agronomique Tunisie"
+      },
+      "IO": {
+        "name": "Institut de l'Olivier",
+        "contacts": [
+          "contact@olivier.tn"
+        ],
+        "website": "https://www.olivier.tn/",
+        "description": "Spécialiste olivier Tunisie"
+      }
+    },
+    "morocco": {
+      "INRA": {
+        "name": "Institut National de la Recherche Agronomique",
+        "contacts": [
+          "inra@inra.org.ma"
+        ],
+        "website": "https://www.inra.org.ma/",
+        "description": "Recherche agronomique Maroc"
+      }
+    },
+    "algeria": {
+      "INRAA": {
+        "name": "Institut National de la Recherche Agronomique d'Algérie",
+        "contacts": [
+          "inraa@inraa.dz"
+        ],
+        "website": "https://www.inraa.dz/",
+        "description": "Recherche agronomique Algérie"
+      }
+    }
+  },
+  "contact_status": {},
+  "follow_up_dates": {}
+}

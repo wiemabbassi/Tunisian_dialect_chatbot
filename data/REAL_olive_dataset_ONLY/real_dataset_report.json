@@ -1,0 +1,28 @@
+{
+  "dataset_type": "REAL_PHOTOS_ONLY",
+  "synthetic_data": "NONE",
+  "authenticity": "100%",
+  "collection_date": "2024-05-06",
+  "total_real_images": 0,
+  "by_class": {
+    "Healthy": 0,
+    "Peacock_spot": 0,
+    "Anthracnose": 0,
+    "Verticillium_wilt": 0,
+    "Olive_leaf_spot": 0,
+    "Olive_knot": 0
+  },
+  "quality_standard": "real_photos_only",
+  "next_steps": [
+    "Prendre des photos RÉELLES de feuilles d'olivier",
+    "Contacter des experts agricoles",
+    "Visiter des vergers oléicoles",
+    "Télécharger documentation scientifique",
+    "Lancer entraînement quand assez de données RÉELLES"
+  ],
+  "minimum_for_training": {
+    "viable": "50+ real images per class",
+    "good": "100+ real images per class",
+    "excellent": "200+ real images per class"
+  }
+}

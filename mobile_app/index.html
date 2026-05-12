@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>مساعد الزيتون - Assistant Oléicole</title>
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2E7D32">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+    <!-- Icons -->
+    <link rel="apple-touch-icon" href="icons/icon-192x192.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32x32.png">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #2E7D32 0%, #4CAF50 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .mobile-container {
+            max-width: 428px;
+            margin: 0 auto;
+            min-height: 100vh;
+            background: white;
+            position: relative;
+            box-shadow: 0 0 40px rgba(0,0,0,0.3);
+        }
+        
+        .header {
+            background: linear-gradient(45deg, #2E7D32, #4CAF50);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .camera-section {
+            padding: 20px;
+            text-align: center;
+            background: #f8fff8;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .camera-preview {
+            width: 200px;
+            height: 200px;
+            border: 3px solid #4CAF50;
+            border-radius: 15px;
+            margin: 15px auto;
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .camera-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .voice-section {
+            padding: 20px;
+            text-align: center;
+            background: white;
+        }
+        
+        .voice-button {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #4CAF50, #2E7D32);
+            color: white;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 15px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+        }
+        
+        .voice-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+        }
+        
+        .voice-button.recording {
+            background: linear-gradient(45deg, #f44336, #d32f2f);
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(244, 67, 54, 0.7); }
+            70% { box-shadow: 0 0 0 20px rgba(244, 67, 54, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(244, 67, 54, 0); }
+        }
+        
+        .result-section {
+            padding: 20px;
+            background: #f5f5f5;
+            min-height: 200px;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 40px;
+            display: none;
+        }
+        
+        .loading.show {
+            display: block;
+        }
+        
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #4CAF50;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .result-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: none;
+        }
+        
+        .result-card.show {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .disease-result {
+            border-right: 4px solid #4CAF50;
+            padding-right: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .confidence-bar {
+            background: #e0e0e0;
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+        
+        .confidence-fill {
+            height: 100%;
+            background: linear-gradient(45deg, #4CAF50, #2E7D32);
+            transition: width 0.5s ease;
+        }
+        
+        .answer-section {
+            background: #e8f5e8;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        
+        .source-citation {
+            background: #fff3e0;
+            border-radius: 8px;
+            padding: 10px;
+            margin: 10px 0;
+            font-size: 0.9em;
+            color: #e65100;
+        }
+        
+        .audio-controls {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        .audio-button {
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: none;
+            background: #2196F3;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+        
+        .audio-button:hover {
+            background: #1976D2;
+        }
+        
+        .error-message {
+            background: #ffebee;
+            color: #c62828;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            text-align: center;
+            display: none;
+        }
+        
+        .error-message.show {
+            display: block;
+        }
+        
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-left: 8px;
+        }
+        
+        .status-online { background: #4CAF50; }
+        .status-offline { background: #f44336; }
+        
+        .transcript {
+            background: #f3f4f6;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 10px 0;
+            font-style: italic;
+            color: #666;
+        }
+        
+        /* Mobile optimizations */
+        @media (max-width: 428px) {
+            .mobile-container {
+                max-width: 100%;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="mobile-container">
+        <!-- Header -->
+        <div class="header">
+            <h1 class="text-2xl font-bold mb-2">🌿 مساعد الزيتون</h1>
+            <p class="text-sm opacity-90">Assistant Oléicole Intelligent</p>
+            <div class="mt-2">
+                <span class="text-xs">API Status:</span>
+                <span class="status-indicator status-offline" id="apiStatus"></span>
+            </div>
+        </div>
+
+        <!-- Camera Section -->
+        <div class="camera-section">
+            <h3 class="text-lg font-semibold mb-3">📸 صورة الورقة</h3>
+            <div class="camera-preview" id="cameraPreview">
+                <i class="fas fa-camera text-4xl text-gray-400"></i>
+            </div>
+            <input type="file" id="fileInput" accept="image/*" capture="environment" style="display: none;">
+            <button onclick="document.getElementById('fileInput').click()" 
+                    class="bg-green-600 text-white px-6 py-3 rounded-full font-semibold hover:bg-green-700 transition">
+                <i class="fas fa-camera ml-2"></i>
+                التقاط صورة
+            </button>
+            <div id="classificationResult" class="mt-3 text-sm"></div>
+        </div>
+
+        <!-- Voice Section -->
+        <div class="voice-section">
+            <h3 class="text-lg font-semibold mb-3">🎤 اسأل بالدارجة</h3>
+            <div class="transcript" id="transcript" style="display: none;"></div>
+            <button class="voice-button" id="voiceButton">
+                <i class="fas fa-microphone"></i>
+            </button>
+            <p class="text-sm text-gray-600 mt-2">اضغط و تسأل عن مشكلة الزيتون</p>
+        </div>
+
+        <!-- Loading -->
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>جاري التحليل...</p>
+        </div>
+
+        <!-- Error Message -->
+        <div class="error-message" id="errorMessage"></div>
+
+        <!-- Result Section -->
+        <div class="result-section">
+            <div id="results"></div>
+        </div>
+    </div>
+
+    <script>
+        // API Configuration
+        const API_BASE = 'http://localhost:8000';
+        
+        // State Management
+        let currentImage = null;
+        let classificationResult = null;
+        let isRecording = false;
+        
+        // DOM Elements
+        const fileInput = document.getElementById('fileInput');
+        const cameraPreview = document.getElementById('cameraPreview');
+        const voiceButton = document.getElementById('voiceButton');
+        const loading = document.getElementById('loading');
+        const results = document.getElementById('results');
+        const errorMessage = document.getElementById('errorMessage');
+        const transcript = document.getElementById('transcript');
+        const apiStatus = document.getElementById('apiStatus');
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAPIConnection();
+            setupEventListeners();
+        });
+        
+        // Check API Connection
+        async function checkAPIConnection() {
+            try {
+                const response = await fetch(`${API_BASE}/health`);
+                if (response.ok) {
+                    apiStatus.className = 'status-indicator status-online';
+                    console.log('✅ API Connectée');
+                } else {
+                    throw new Error('API non fonctionnelle');
+                }
+            } catch (err) {
+                apiStatus.className = 'status-indicator status-offline';
+                console.error('❌ API déconnectée:', err);
+                showError('خدمة API غير متوفرة. تأكد من تشغيل الخادم.');
+            }
+        }
+        
+        // Setup Event Listeners
+        function setupEventListeners() {
+            fileInput.addEventListener('change', handleImageUpload);
+            voiceButton.addEventListener('mousedown', startRecording);
+            voiceButton.addEventListener('mouseup', stopRecording);
+            voiceButton.addEventListener('mouseleave', stopRecording);
+            
+            // Touch events for mobile
+            voiceButton.addEventListener('touchstart', startRecording);
+            voiceButton.addEventListener('touchend', stopRecording);
+        }
+        
+        // Handle Image Upload
+        function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (file && file.type.startsWith('image/')) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    currentImage = e.target.result;
+                    cameraPreview.innerHTML = `<img src="${currentImage}" alt="Leaf">`;
+                    classifyImage(file);
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+        
+        // Classify Image
+        async function classifyImage(file) {
+            try {
+                showLoading(true);
+                
+                const formData = new FormData();
+                formData.append('file', file);
+                
+                const response = await fetch(`${API_BASE}/api/vision/classify`, {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok && data.success) {
+                    classificationResult = data.result;
+                    displayClassificationResult(data.result);
+                } else {
+                    throw new Error(data.detail || 'Classification échouée');
+                }
+            } catch (err) {
+                console.error('Erreur classification:', err);
+                showError('فشل تصنيف الصورة. حاول مرة أخرى.');
+            } finally {
+                showLoading(false);
+            }
+        }
+        
+        // Display Classification Result
+        function displayClassificationResult(result) {
+            const confidence = (result.confidence * 100).toFixed(1);
+            const diseaseArabic = getDiseaseNameArabic(result.disease);
+            
+            document.getElementById('classificationResult').innerHTML = `
+                <div class="text-green-700 font-semibold">
+                    ${diseaseArabic} (${confidence}%)
+                </div>
+            `;
+        }
+        
+        // Get Arabic Disease Name
+        function getDiseaseNameArabic(disease) {
+            const names = {
+                'Healthy': 'سليم',
+                'Peacock_spot': 'عين الطاووس',
+                'Anthracnose': 'الأنثراكنوز',
+                'Leaf_spot': 'بقع الأوراق',
+                'Wilt': 'الذبول',
+                'Canker': 'السرطان'
+            };
+            return names[disease] || disease;
+        }
+        
+        // Voice Recording
+        let mediaRecorder;
+        let audioChunks = [];
+        
+        async function startRecording() {
+            if (isRecording) return;
+            
+            try {
+                // Configuration audio optimisée pour la voix
+                const constraints = {
+                    audio: {
+                        echoCancellation: true,
+                        noiseSuppression: true,
+                        autoGainControl: true,
+                        sampleRate: 16000,
+                        channelCount: 1
+                    }
+                };
+                
+                const stream = await navigator.mediaDevices.getUserMedia(constraints);
+                mediaRecorder = new MediaRecorder(stream, {
+                    mimeType: 'audio/webm;codecs=opus'
+                });
+                audioChunks = [];
+                
+                mediaRecorder.ondataavailable = event => {
+                    audioChunks.push(event.data);
+                };
+                
+                mediaRecorder.onstop = processAudio;
+                mediaRecorder.start();
+                
+                isRecording = true;
+                voiceButton.classList.add('recording');
+                transcript.style.display = 'none';
+                
+            } catch (err) {
+                console.error('Erreur micro:', err);
+                showError('لا يمكن الوصول إلى الميكروفون');
+            }
+        }
+        
+        function stopRecording() {
+            if (!isRecording) return;
+            
+            mediaRecorder.stop();
+            mediaRecorder.stream.getTracks().forEach(track => track.stop());
+            
+            isRecording = false;
+            voiceButton.classList.remove('recording');
+        }
+        
+        // Process Audio
+        async function processAudio() {
+            try {
+                showLoading(true);
+                
+                // Créer un blob audio de meilleure qualité
+                const audioBlob = new Blob(audioChunks, { type: 'audio/webm;codecs=opus' });
+                
+                // Vérifier que l'audio n'est pas vide
+                if (audioBlob.size < 1000) {
+                    showError('التسجيل قصير جداً. يرجى التحدث لفترة أطول.');
+                    return;
+                }
+                
+                console.log('Audio blob size:', audioBlob.size, 'bytes');
+                
+                // Transcribe audio
+                const formData = new FormData();
+                formData.append('file', audioBlob, 'recording.webm');
+                
+                const response = await fetch(`${API_BASE}/api/asr/transcribe`, {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                
+                const transcriptText = data.transcript || data.transcription;
+
+                if (response.ok && transcriptText) {
+                    transcript.textContent = `"${transcriptText}"`;
+                    transcript.style.display = 'block';
+                    
+                    // Process the question
+                    await processQuestion(transcriptText);
+                } else {
+                    throw new Error(data.detail || 'Transcription échouée');
+                }
+            } catch (err) {
+                console.error('Erreur traitement audio:', err);
+                showError('فشل معالجة الصوت. حاول مرة أخرى.');
+            } finally {
+                showLoading(false);
+            }
+        }
+        
+        // Process Question
+        async function processQuestion(question) {
+            try {
+                showLoading(true);
+                
+                // Add classification context if available
+                let context = '';
+                if (classificationResult) {
+                    context = `Classification: ${classificationResult.disease} with ${(classificationResult.confidence * 100).toFixed(1)}% confidence. `;
+                }
+                
+                const response = await fetch(`${API_BASE}/api/rag/answer`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        question: question,
+                        disease_context: classificationResult,
+                        language: 'ar',
+                        max_results: 5,
+                        relevance_threshold: 0.3
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    if (data.is_relevant === false) {
+                        displayLowRelevanceMessage();
+                    } else {
+                        displayResult(data);
+                    }
+                } else {
+                    // Handle low relevance or no results
+                    if (data.detail && data.detail.includes('pertinence')) {
+                        displayLowRelevanceMessage();
+                    } else {
+                        throw new Error(data.detail || 'Recherche échouée');
+                    }
+                }
+            } catch (err) {
+                console.error('Erreur question:', err);
+                showError('فشل معالجة السؤال. حاول مرة أخرى.');
+            } finally {
+                showLoading(false);
+            }
+        }
+        
+        // Display Result
+        function displayResult(data) {
+            const resultHTML = `
+                <div class="result-card show">
+                    <div class="disease-result">
+                        <h4 class="font-semibold text-lg mb-2">🌿 نتيجة التحليل</h4>
+                        ${classificationResult ? `
+                            <p class="text-sm text-gray-600 mb-2">
+                            التصنيف: ${getDiseaseNameArabic(classificationResult.disease)}
+                            </p>
+                        ` : ''}
+                    </div>
+                    
+                    <div class="answer-section">
+                        <h4 class="font-semibold mb-2">💬 الإجابة</h4>
+                        <p class="text-right leading-relaxed">${data.answer}</p>
+                    </div>
+                    
+                    ${data.sources && data.sources.length > 0 ? `
+                        <div class="source-citation">
+                            <h5 class="font-semibold mb-1">📚 المصدر:</h5>
+                            <p class="text-sm">${data.sources.join(', ')}</p>
+                        </div>
+                    ` : ''}
+                    
+                    <div class="audio-controls">
+                        <button class="audio-button" onclick="playAnswer('${data.answer}')">
+                            <i class="fas fa-play ml-1"></i>
+                            استماع للإجابة
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            results.innerHTML = resultHTML;
+        }
+        
+        // Display Low Relevance Message
+        function displayLowRelevanceMessage() {
+            const resultHTML = `
+                <div class="result-card show">
+                    <div class="answer-section">
+                        <h4 class="font-semibold mb-2">⚠️ معلومات غير متوفرة</h4>
+                        <p class="text-right leading-relaxed">
+                        عذراً، لا توجد معلومات كافية في قاعدتنا للإجابة على سؤالك. 
+                        يرجى الاتصال بمستشار زراعي مختص للحصول على مساعدة متخصصة.
+                        </p>
+                    </div>
+                </div>
+            `;
+            
+            results.innerHTML = resultHTML;
+        }
+        
+        // Play Answer (TTS)
+        async function playAnswer(text) {
+            try {
+                const response = await fetch(`${API_BASE}/api/tts/synthesize`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        text: text,
+                        language: 'ar',
+                        voice: 'ar-SA-HamedNeural'
+                    })
+                });
+                
+                if (response.ok) {
+                    const audioBlob = await response.blob();
+                    const audioUrl = URL.createObjectURL(audioBlob);
+                    const audio = new Audio(audioUrl);
+                    audio.play();
+                } else {
+                    throw new Error('TTS échoué');
+                }
+            } catch (err) {
+                console.error('Erreur TTS:', err);
+                showError('فشل تشغيل الصوت');
+            }
+        }
+        
+        // UI Helpers
+        function showLoading(show) {
+            loading.classList.toggle('show', show);
+            if (show) {
+                errorMessage.classList.remove('show');
+                results.innerHTML = '';
+            }
+        }
+        
+        function showError(message) {
+            errorMessage.textContent = message;
+            errorMessage.classList.add('show');
+            loading.classList.remove('show');
+        }
+        
+        // PWA Install Prompt
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+        });
+    </script>
+</body>
+</html>

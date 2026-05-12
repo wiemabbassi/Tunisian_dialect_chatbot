@@ -1,0 +1,14 @@
+{
+  "creation_date": "2026-05-06 20:40:50",
+  "purpose": "minimum_dataset_for_training",
+  "total_images": 60,
+  "classes": [
+    "Healthy",
+    "Peacock_spot",
+    "Anthracnose",
+    "Verticillium_wilt",
+    "Olive_leaf_spot",
+    "Olive_knot"
+  ],
+  "note": "Replace with real photos for production use"
+}

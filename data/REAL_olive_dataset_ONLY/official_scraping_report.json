@@ -1,0 +1,53 @@
+{
+  "scraping_date": "2026-05-06 18:10:36",
+  "sources_used": [
+    "plantvillage",
+    "eppo",
+    "fao",
+    "ciheam",
+    "cirad"
+  ],
+  "authenticity": "official_scientific_sources_only",
+  "statistics": {
+    "total_downloaded": 0,
+    "successful": 0,
+    "failed": 0,
+    "by_source": {
+      "plantvillage": 0,
+      "eppo": 0,
+      "fao": 0,
+      "ciheam": 0,
+      "cirad": 0
+    },
+    "by_disease": {
+      "Healthy": 0,
+      "Peacock_spot": 0,
+      "Anthracnose": 0,
+      "Verticillium_wilt": 0,
+      "Olive_leaf_spot": 0,
+      "Olive_knot": 0
+    }
+  },
+  "by_source": {
+    "plantvillage": 0,
+    "eppo": 0,
+    "fao": 0,
+    "ciheam": 0,
+    "cirad": 0
+  },
+  "by_disease": {
+    "Healthy": 0,
+    "Peacock_spot": 0,
+    "Anthracnose": 0,
+    "Verticillium_wilt": 0,
+    "Olive_leaf_spot": 0,
+    "Olive_knot": 0
+  },
+  "total_images": 0,
+  "quality_assurance": "verified_official_sources",
+  "next_steps": [
+    "Organiser les images par classe",
+    "Lancer l'entraînement du CNN",
+    "Valider les performances"
+  ]
+}

@@ -1,0 +1,19 @@
+[
+  {
+    "text": "Œil de paon (Spilocaea oleaginea): maladie fongique provoquant des taches circulaires sur les feuilles. Symptômes: taches brunes avec centre clair, chute prématurée des feuilles. Traitement: applications de fongicides cuivrés à l'automne et au printemps. Anthracnose (Colletotrichum gloeosporioides): attaque les fruits et les feuilles. Symptômes: taches noires sur les olives, pourriture des fruits. Lutte: variétés résistantes, élagage aéré, traitements fongicides. Verticilliose (Verticillium dahliae): maladie vasculaire grave. Symptômes: flétrissement brusque des branches, mortalité de l'arbre. Prévention: sols bien drainés, éviter les blessures aux racines.",
+    "source": "EPPO",
+    "chunk_id": "EPPO_0",
+    "word_count": 82,
+    "char_count": 665,
+    "metadata": {
+      "source": "EPPO",
+      "title": "EPPO - Maladies de l'olivier",
+      "url": "corpus_interne",
+      "language": "fr",
+      "type": "sample",
+      "created_at": "2026-05-12 19:08:21",
+      "chunk_index": 0,
+      "total_chunks": 1
+    }
+  }
+]

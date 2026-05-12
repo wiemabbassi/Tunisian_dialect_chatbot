@@ -1,0 +1,17 @@
+{
+  "total_images": 0,
+  "by_class": {
+    "Healthy": 0,
+    "Peacock_spot": 0,
+    "Anthracnose": 0
+  },
+  "ready_for_training": false,
+  "missing_classes": [
+    "Healthy",
+    "Peacock_spot",
+    "Anthracnose"
+  ],
+  "recommendations": [
+    "T\u00e9l\u00e9chargez PlantVillage"
+  ]
+}

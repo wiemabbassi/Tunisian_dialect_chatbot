@@ -1,0 +1,50 @@
+[
+  {
+    "text": "L'olivier (Olea europaea) est un arbre fruitier cultivé principalement pour la production d'huile d'olive. Il est originaire du bassin méditerranéen et nécessite un climat chaud et sec.",
+    "metadata": {
+      "source": "demo",
+      "type": "general",
+      "topic": "botanique"
+    }
+  },
+  {
+    "text": "L'œil de paon (Spilocaea oleaginea) est la maladie la plus courante de l'olivier. Elle se caractérise par des taches circulaires sur les feuilles et peut réduire la production si elle n'est pas traitée.",
+    "metadata": {
+      "source": "demo",
+      "type": "disease",
+      "disease": "Peacock spot"
+    }
+  },
+  {
+    "text": "La taille de l'olivier s'effectue généralement en fin d'hiver. Elle vise à aérer la ramure, équilibrer la végétation et faciliter la récolte. Il faut éviter de tailler pendant les périodes de gel.",
+    "metadata": {
+      "source": "demo",
+      "type": "practice",
+      "topic": "pruning"
+    }
+  },
+  {
+    "text": "L'irrigation de l'olivier doit être modérée. Les besoins en eau sont plus élevés pendant la floraison et la formation des fruits. Un excès d'eau peut provoquer des maladies racinaires.",
+    "metadata": {
+      "source": "demo",
+      "type": "practice",
+      "topic": "irrigation"
+    }
+  },
+  {
+    "text": "L'anthracnose (Colletotrichum spp.) affecte les fruits et les feuilles de l'olivier. Elle provoque des chutes de fruits et des lésions noires sur les organes atteints. Le traitement préventif est recommandé.",
+    "metadata": {
+      "source": "demo",
+      "type": "disease",
+      "disease": "Anthracnose"
+    }
+  },
+  {
+    "text": "La récolte des olives s'effectue généralement entre octobre et janvier selon les variétés et les régions. Les olives vertes sont récoltées plus tôt que les olives noires.",
+    "metadata": {
+      "source": "demo",
+      "type": "practice",
+      "topic": "harvest"
+    }
+  }
+]

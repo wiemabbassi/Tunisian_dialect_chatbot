@@ -1,0 +1,40 @@
+{
+  "classes": {
+    "Olive___Anthracnose": {
+      "count": 20,
+      "display_name": "Anthracnose",
+      "sample_images": [
+        "Olive___Anthracnose_0004.png",
+        "Olive___Anthracnose_0018.png",
+        "Olive___Anthracnose_0001.png"
+      ]
+    },
+    "Olive___Healthy": {
+      "count": 20,
+      "display_name": "Healthy",
+      "sample_images": [
+        "Olive___Healthy_0008.png",
+        "Olive___Healthy_0009.png",
+        "Olive___Healthy_0014.png"
+      ]
+    },
+    "Olive___Peacock_spot": {
+      "count": 20,
+      "display_name": "Peacock_spot",
+      "sample_images": [
+        "Olive___Peacock_spot_0015.png",
+        "Olive___Peacock_spot_0012.png",
+        "Olive___Peacock_spot_0000.png"
+      ]
+    }
+  },
+  "total_images": 60,
+  "target_mapping": {
+    "Olive___Healthy": "Healthy",
+    "Olive___Peacock_spot": "Peacock_spot",
+    "Olive___Anthracnose": "Anthracnose",
+    "Olive___Verticillium_wilt": "Verticillium_wilt",
+    "Olive___Olive_leaf_spot": "Olive_leaf_spot",
+    "Olive___Olive_knot": "Olive_knot"
+  }
+}

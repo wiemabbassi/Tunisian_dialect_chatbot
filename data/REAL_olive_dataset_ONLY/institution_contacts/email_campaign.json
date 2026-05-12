@@ -1,0 +1,96 @@
+{
+  "campaign_name": "Olive Disease Real Photos Request",
+  "start_date": "2026-05-06",
+  "emails": [
+    {
+      "to": "contact@inrae.fr",
+      "institution": "Institut National de Recherche pour l'Agriculture, l'Alimentation et l'Environnement",
+      "region": "france",
+      "subject": "Recherche photos maladies olivier - Projet IA FRANCE",
+      "status": "pending",
+      "sent_date": null,
+      "follow_up_date": null
+    },
+    {
+      "to": "olive.research@inrae.fr",
+      "institution": "Institut National de Recherche pour l'Agriculture, l'Alimentation et l'Environnement",
+      "region": "france",
+      "subject": "Recherche photos maladies olivier - Projet IA FRANCE",
+      "status": "pending",
+      "sent_date": null,
+      "follow_up_date": null
+    },
+    {
+      "to": "communication@cnrs.fr",
+      "institution": "Centre National de la Recherche Scientifique",
+      "region": "france",
+      "subject": "Recherche photos maladies olivier - Projet IA FRANCE",
+      "status": "pending",
+      "sent_date": null,
+      "follow_up_date": null
+    },
+    {
+      "to": "eppo@eppo.int",
+      "institution": "European and Mediterranean Plant Protection Organization",
+      "region": "international",
+      "subject": "Recherche photos maladies olivier - Projet IA INTERNATIONAL",
+      "status": "pending",
+      "sent_date": null,
+      "follow_up_date": null
+    },
+    {
+      "to": "fao-hq@fao.org",
+      "institution": "Food and Agriculture Organization of the United Nations",
+      "region": "international",
+      "subject": "Recherche photos maladies olivier - Projet IA INTERNATIONAL",
+      "status": "pending",
+      "sent_date": null,
+      "follow_up_date": null
+    },
+    {
+      "to": "ciheam@ciheam.org",
+      "institution": "Centre International de Hautes Études Agronomiques Méditerranéennes",
+      "region": "international",
+      "subject": "Recherche photos maladies olivier - Projet IA INTERNATIONAL",
+      "status": "pending",
+      "sent_date": null,
+      "follow_up_date": null
+    },
+    {
+      "to": "inrat@iresa.agrinet.tn",
+      "institution": "Institut National de la Recherche Agronomique de Tunisie",
+      "region": "tunisia",
+      "subject": "Recherche photos maladies olivier - Projet IA TUNISIA",
+      "status": "pending",
+      "sent_date": null,
+      "follow_up_date": null
+    },
+    {
+      "to": "contact@olivier.tn",
+      "institution": "Institut de l'Olivier",
+      "region": "tunisia",
+      "subject": "Recherche photos maladies olivier - Projet IA TUNISIA",
+      "status": "pending",
+      "sent_date": null,
+      "follow_up_date": null
+    },
+    {
+      "to": "inra@inra.org.ma",
+      "institution": "Institut National de la Recherche Agronomique",
+      "region": "morocco",
+      "subject": "Recherche photos maladies olivier - Projet IA MOROCCO",
+      "status": "pending",
+      "sent_date": null,
+      "follow_up_date": null
+    },
+    {
+      "to": "inraa@inraa.dz",
+      "institution": "Institut National de la Recherche Agronomique d'Algérie",
+      "region": "algeria",
+      "subject": "Recherche photos maladies olivier - Projet IA ALGERIA",
+      "status": "pending",
+      "sent_date": null,
+      "follow_up_date": null
+    }
+  ]
+}

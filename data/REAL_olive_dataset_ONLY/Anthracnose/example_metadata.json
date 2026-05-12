@@ -1,0 +1,10 @@
+{
+  "filename": "example_anthracnose_001.jpg",
+  "source_type": "field_photo",
+  "location": "Example location",
+  "date": "2024-05-06",
+  "photographer": "Expert name",
+  "expert_verified": false,
+  "notes": "Replace with REAL photo",
+  "authenticity": "real_photo_only"
+}

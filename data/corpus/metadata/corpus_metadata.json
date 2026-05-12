@@ -1,0 +1,21 @@
+{
+  "total_chunks": 46,
+  "total_sources": 4,
+  "total_tokens": 20394,
+  "stats": {
+    "pdfs_downloaded": 2,
+    "pdfs_failed": 0,
+    "texts_extracted": 1,
+    "chunks_created": 46,
+    "total_tokens": 20394
+  },
+  "sources": [
+    "FAO_Manual",
+    "FAO_ECOCROP",
+    "EPPO",
+    "CIHEAM"
+  ],
+  "created_at": "2026-05-12 19:08:45",
+  "chunk_size": 500,
+  "chunk_overlap": 50
+}

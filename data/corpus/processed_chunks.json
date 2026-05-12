@@ -1,0 +1,102 @@
+[
+  {
+    "text": "L'olivier (Olea europaea) est un arbre fruitier cultivé principalement pour la production d'huile d'olive. Il est originaire du bassin méditerranéen et nécessite un climat chaud et sec.",
+    "metadata": {
+      "source": "demo",
+      "type": "general",
+      "topic": "botanique"
+    }
+  },
+  {
+    "text": "L'œil de paon (Spilocaea oleaginea) est la maladie la plus courante de l'olivier. Elle se caractérise par des taches circulaires sur les feuilles et peut réduire la production si elle n'est pas traitée.",
+    "metadata": {
+      "source": "demo",
+      "type": "disease",
+      "disease": "Peacock spot"
+    }
+  },
+  {
+    "text": "La taille de l'olivier s'effectue généralement en fin d'hiver. Elle vise à aérer la ramure, équilibrer la végétation et faciliter la récolte. Il faut éviter de tailler pendant les périodes de gel.",
+    "metadata": {
+      "source": "demo",
+      "type": "practice",
+      "topic": "pruning"
+    }
+  },
+  {
+    "text": "L'irrigation de l'olivier doit être modérée. Les besoins en eau sont plus élevés pendant la floraison et la formation des fruits. Un excès d'eau peut provoquer des maladies racinaires.",
+    "metadata": {
+      "source": "demo",
+      "type": "practice",
+      "topic": "irrigation"
+    }
+  },
+  {
+    "text": "L'anthracnose (Colletotrichum spp.) affecte les fruits et les feuilles de l'olivier. Elle provoque des chutes de fruits et des lésions noires sur les organes atteints. Le traitement préventif est recommandé.",
+    "metadata": {
+      "source": "demo",
+      "type": "disease",
+      "disease": "Anthracnose"
+    }
+  },
+  {
+    "text": "La récolte des olives s'effectue généralement entre octobre et janvier selon les variétés et les régions. Les olives vertes sont récoltées plus tôt que les olives noires.",
+    "metadata": {
+      "source": "demo",
+      "type": "practice",
+      "topic": "harvest"
+    }
+  },
+  {
+    "text": "CIHEAM Publications and communication tools aim to facilitate decision-making processes for political, economic and agricultural actors in the region, and to provide students, researchers, journalists and civil society actors with the essential keys to understand the Mediterranean.",
+    "metadata": {
+      "source": "CIHEAM_PUBLICATIONS",
+      "title": "CIHEAM Publications - Mediterranean knowledge",
+      "url": "https://www.ciheam.org/publications-list/new-medit/",
+      "type": "institutional_publications",
+      "created_at": "2026-05-12 00:00:00",
+      "chunk_index": 0,
+      "total_chunks": 4,
+      "language": "en"
+    }
+  },
+  {
+    "text": "The OliveCulture project involves the CIHEAM Bari and encourages the local production of olive oil and the olive value chain. It provides assistance and technical guidance so that farmers, institutions and businesses benefit from high quality olive oil production.",
+    "metadata": {
+      "source": "CIHEAM_OLIVECULTURE",
+      "title": "CIHEAM OliveCulture Project",
+      "url": "https://www.ciheam.org/project/olive-culture-2/",
+      "type": "project",
+      "created_at": "2026-05-12 00:00:00",
+      "chunk_index": 0,
+      "total_chunks": 4,
+      "language": "en"
+    }
+  },
+  {
+    "text": "The Olive tree sustainable development project OLIVEMED EVOLEA, involving the CIHEAM Montpellier institute, promotes combined approaches in biological and social sciences and aims to identify key factors for the diversity of olive trees and oils in the Mediterranean.",
+    "metadata": {
+      "source": "CIHEAM_OLIVEMED",
+      "title": "CIHEAM OLIVEMED EVOLEA",
+      "url": "https://www.ciheam.org/project/olive-tree-sustainable-development-olivemed-evolea-2/",
+      "type": "project",
+      "created_at": "2026-05-12 00:00:00",
+      "chunk_index": 0,
+      "total_chunks": 4,
+      "language": "en"
+    }
+  },
+  {
+    "text": "On World Olive Day 2023, CIHEAM co-organized with the International Olive Council an event focused on the vital role of women in the olive world and the olive oil sector.",
+    "metadata": {
+      "source": "CIHEAM_WORLD_OLIVE_DAY",
+      "title": "CIHEAM World Olive Day 2023",
+      "url": "https://www.ciheam.org/agendas/2023-world-olive-day/",
+      "type": "event",
+      "created_at": "2026-05-12 00:00:00",
+      "chunk_index": 0,
+      "total_chunks": 4,
+      "language": "en"
+    }
+  }
+]

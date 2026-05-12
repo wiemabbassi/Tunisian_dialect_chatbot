@@ -1,0 +1,28 @@
+{
+  "preparation": [
+    "Télécharger guide sur téléphone",
+    "Vérifier batterie appareil photo",
+    "Noter 2-3 lieux avec oliviers",
+    "Préparer métadonnées template"
+  ],
+  "collection": [
+    "Visiter premier lieu",
+    "Photographier 5+ feuilles saines",
+    "Chercher feuilles avec symptômes",
+    "Prendre photos sous différents angles",
+    "Noter localisation exacte"
+  ],
+  "organization": [
+    "Transférer photos sur ordinateur",
+    "Renommer fichiers systématiquement",
+    "Créer métadonnées pour chaque photo",
+    "Placer dans bons répertoires",
+    "Vérifier qualité minimale"
+  ],
+  "validation": [
+    "Compter photos par classe",
+    "Vérifier resolution 500x500+",
+    "Confirmer authenticité",
+    "Préparer pour entraînement"
+  ]
+}

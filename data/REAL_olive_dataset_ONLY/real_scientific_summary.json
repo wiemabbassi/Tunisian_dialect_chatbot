@@ -1,0 +1,45 @@
+{
+  "dataset_type": "REAL_SCIENTIFIC_PHOTOS_ONLY",
+  "synthetic_data": "ZERO",
+  "authenticity": "100%",
+  "collection_date": "2026-05-06 17:58:45",
+  "statistics": {
+    "total_scraped": 0,
+    "successful": 0,
+    "failed": 0,
+    "duplicates": 0,
+    "by_source": {
+      "eppo": 0,
+      "fao": 0,
+      "plantvillage": 0
+    },
+    "by_disease": {
+      "Healthy": 0,
+      "Peacock_spot": 0,
+      "Anthracnose": 0,
+      "Verticillium_wilt": 0,
+      "Olive_leaf_spot": 0,
+      "Olive_knot": 0
+    }
+  },
+  "sources": [
+    "eppo",
+    "fao",
+    "plantvillage"
+  ],
+  "diseases": [
+    "Healthy",
+    "Peacock_spot",
+    "Anthracnose",
+    "Verticillium_wilt",
+    "Olive_leaf_spot",
+    "Olive_knot"
+  ],
+  "quality_standard": "scientific_photos_only",
+  "next_steps": [
+    "Ajouter plus de photos terrain personnelles",
+    "Contacter des experts pour validation",
+    "Visiter des vergers pour photos complémentaires",
+    "Lancer entraînement avec ces données RÉELLES"
+  ]
+}

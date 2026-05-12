@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Audio ASR</title>
+    <style>
+        body { font-family: Arial; padding: 20px; direction: rtl; }
+        button { background: #2d5016; color: white; padding: 10px; margin: 5px; border: none; border-radius: 5px; }
+        .result { background: #f5f5f5; padding: 15px; margin: 10px 0; border-radius: 5px; }
+        .error { color: red; }
+        .success { color: green; }
+    </style>
+</head>
+<body>
+    <h1>🎤 Test Enregistrement Vocal</h1>
+    
+    <button onclick="startRecording()">🎙️ Start Recording</button>
+    <button onclick="stopRecording()">⏹️ Stop Recording</button>
+    <button onclick="testAudioFile()">📁 Test Audio File</button>
+    
+    <input type="file" id="audioFile" accept="audio/*" style="margin: 10px;">
+    
+    <div id="status" class="result">Status: Prêt</div>
+    <div id="transcription" class="result">Transcription: ...</div>
+    
+    <script>
+        let mediaRecorder;
+        let audioChunks = [];
+        
+        async function startRecording() {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                mediaRecorder = new MediaRecorder(stream);
+                audioChunks = [];
+                
+                mediaRecorder.ondataavailable = event => {
+                    audioChunks.push(event.data);
+                };
+                
+                mediaRecorder.onstop = async () => {
+                    const audioBlob = new Blob(audioChunks, { type: 'audio/webm' });
+                    await sendAudioToAPI(audioBlob);
+                };
+                
+                mediaRecorder.start();
+                document.getElementById('status').innerHTML = '<span class="success">🎙️ Enregistrement en cours...</span>';
+                
+            } catch (error) {
+                document.getElementById('status').innerHTML = `<span class="error">❌ Erreur micro: ${error.message}</span>`;
+            }
+        }
+        
+        function stopRecording() {
+            if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+                mediaRecorder.stop();
+                mediaRecorder.stream.getTracks().forEach(track => track.stop());
+                document.getElementById('status').innerHTML = '<span class="success">⏹️ Enregistrement arrêté, traitement...</span>';
+            }
+        }
+        
+        async function testAudioFile() {
+            const fileInput = document.getElementById('audioFile');
+            if (!fileInput.files[0]) {
+                alert('Veuillez sélectionner un fichier audio');
+                return;
+            }
+            await sendAudioToAPI(fileInput.files[0]);
+        }
+        
+        async function sendAudioToAPI(audioData) {
+            document.getElementById('transcription').innerHTML = '🔄 Transcription en cours...';
+            
+            const formData = new FormData();
+            formData.append('audio', audioData, 'recording.webm');
+            
+            try {
+                const response = await fetch('http://localhost:8000/api/asr/transcribe', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    document.getElementById('transcription').innerHTML = 
+                        `<span class="success">✅ Transcription: "${result.text}" (confiance: ${result.confidence.toFixed(2)})</span>`;
+                } else {
+                    document.getElementById('transcription').innerHTML = 
+                        `<span class="error">❌ Erreur transcription: ${result.error || 'Inconnue'}</span>`;
+                }
+                
+            } catch (error) {
+                document.getElementById('transcription').innerHTML = 
+                    `<span class="error">❌ Erreur API: ${error.message}</span>`;
+            }
+        }
+    </script>
+</body>
+</html>
